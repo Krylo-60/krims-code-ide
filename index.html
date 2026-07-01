@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krims Code IDE</title>
+    <link rel="stylesheet" href="/src/styles/theme.css" />
+  </head>
+  <body>
+    <div id="app-container">
+      <!-- Top Menu Bar exactly matching your screenshot -->
+      <div id="title-menu-bar">
+        <div class="menu-left">
+          <!-- Newly integrated Krims Code IDE round branding logo -->
+          <img class="title-logo-img" src="/src/assets/logo.png" alt="Krims Code Logo" />
+          <span class="menu-item">File</span>
+          <span class="menu-item">Edit</span>
+          <span class="menu-item">Selection</span>
+          <span class="menu-item">View</span>
+          <span class="menu-item active">Go</span>
+          <span class="menu-item">Run</span>
+          <span class="menu-item">Terminal</span>
+          <span class="menu-item">Help</span>
+        </div>
+        
+        <div class="menu-center">
+          <span id="window-title-text">aether-ai-cli - Antigravity IDE - index.html</span>
+        </div>
+        
+        <div class="menu-right">
+          <button class="title-action-btn" id="toggle-sidebar-btn" title="Toggle Sidebar">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 16H5V5h7v14zm7 0h-5V5h5v14z"/></svg>
+          </button>
+          <button class="title-action-btn" id="toggle-terminal-btn" title="Toggle Terminal">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 14H5v-2h7v2zm8 0h-6v-2h6v2z"/></svg>
+          </button>
+          <button class="title-action-btn" id="toggle-console-btn" title="Toggle Console">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          </button>
+          <button class="title-action-btn" id="global-search-btn" title="Global Search">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </button>
+          
+          <span class="vertical-separator">|</span>
+          
+          <button class="title-action-btn" title="AI Assistant Settings">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+          </button>
+          <button class="title-action-btn" title="IDE Preferences">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </button>
+          
+          <div class="user-profile-avatar" title="Krims Account">
+            <div class="avatar-circle">K</div>
+            <span class="avatar-arrow">▼</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Main Workbench Layout with Sidebars -->
+      <div id="workbench">
+        <!-- Vertical Activity Bar on the left -->
+        <div id="activity-bar">
+          <div class="activity-top-group">
+            <div class="activity-brand-header" title="Krims Code brand logo">
+              <!-- Mini brand rainbow loop icon -->
+              <svg class="brand-loop-logo" viewBox="0 0 100 100" width="16" height="16">
+                <polygon points="50,15 90,80 10,80" fill="none" stroke="#4fc3f7" stroke-width="8" />
+                <polygon points="50,25 80,75 20,75" fill="none" stroke="#007acc" stroke-width="6" />
+              </svg>
+            </div>
+            
+            <div class="activity-icon active" id="activity-explorer" title="Explorer (Ctrl+Shift+E)">
+              <!-- Explorer Files Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 16H5V5h7v14zm7 0h-5V5h5v14z"/></svg>
+            </div>
+            
+            <div class="activity-icon" id="activity-search" title="Search (Ctrl+Shift+F)">
+              <!-- Search Loupe Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </div>
+            
+            <div class="activity-icon" id="activity-git" title="Source Control (Ctrl+Shift+G)">
+              <!-- Branch Git Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M18 15c-.9 0-1.7.5-2.1 1.2l-3.2-1.6c.2-.5.3-1 .3-1.6s-.1-1.1-.3-1.6l3.2-1.6c.4.7 1.2 1.2 2.1 1.2 1.4 0 2.5-1.1 2.5-2.5S19.4 6 18 6s-2.5 1.1-2.5 2.5c0 .6.2 1.1.4 1.6L12.7 11.7C12.3 11 11.5 10.5 10.6 10.5S8.9 11 8.5 11.7L5.3 10.1C5.5 9.6 5.6 9.1 5.6 8.5 5.6 7.1 4.5 6 3.1 6S.6 7.1.6 8.5 1.7 11 3.1 11c.9 0 1.7-.5 2.1-1.2l3.2 1.6c-.2.5-.3 1-.3 1.6s.1 1.1.3 1.6l-3.2 1.6C4.8 15 4 14.5 3.1 14.5c-1.4 0-2.5 1.1-2.5 2.5s1.1 2.5 2.5 2.5 2.5-1.1 2.5-2.5c0-.6-.2-1.1-.4-1.6l3.2-1.6c.4.7 1.2 1.2 2.1 1.2 1.4 0 2.5-1.1 2.5-2.5 0-.6-.2-1.1-.4-1.6l3.2-1.6c.4.7 1.2 1.2 2.1 1.2z"/></svg>
+            </div>
+            
+            <div class="activity-icon" id="activity-debug" title="Run & Debug (Ctrl+Shift+D)">
+              <!-- Debug Insect Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg>
+            </div>
+
+            <div class="activity-icon" id="activity-remote" title="Remote Explorer">
+              <!-- Monitor Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 3H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h3l-1 2v1h12v-1l-1-2h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H4V5h16v10z"/></svg>
+            </div>
+
+            <div class="activity-icon" id="activity-extensions" title="Extensions (Ctrl+Shift+X)">
+              <!-- Grid Blocks Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+            </div>
+
+            <div class="activity-icon" id="activity-testing" title="Testing">
+              <!-- Flask Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 15H7v-1.5L10.5 12V8h3v4L17 16.5V18z"/></svg>
+            </div>
+
+            <div class="activity-icon" id="activity-github" title="GitHub Connection">
+              <!-- GitHub Octocat Icon -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </div>
+          </div>
+          
+          <div class="activity-bottom-group">
+            <!-- Remote Connection Status button -->
+            <div class="activity-icon remote-connection-btn" title="Remote SSH/Development Status">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8.4 17L3 12l5.4-5L7 5.6 1 12l6 6.4zM15.6 7l5.4 5-5.4 5 1.4 1.4 6-6.4-6-6.4z"/></svg>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Collapsible Sidebar Panel -->
+        <div id="sidebar">
+          <div class="sidebar-header">
+            <span id="sidebar-title">EXPLORER</span>
+            <button class="sidebar-close-btn" id="sidebar-close-x-btn" title="Collapse Sidebar (Ctrl+B)">✕</button>
+          </div>
+          <div class="sidebar-content">
+            <!-- File Explorer Pane -->
+            <div id="pane-explorer" class="sidebar-pane-view">
+              <div class="pane-section-header">NO FOLDER OPENED</div>
+              <div class="pane-section-content">
+                <button class="sidebar-action-button" id="sidebar-open-folder-btn">Open Folder...</button>
+              </div>
+            </div>
+            <!-- Search Pane -->
+            <div id="pane-search" class="sidebar-pane-view hidden">
+              <div class="pane-section-header">SEARCH WORKSPACE</div>
+              <div class="pane-section-content">
+                <input type="text" class="search-sidebar-input" placeholder="Search..." />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Editor and Main Workspace Panel -->
+        <div id="editor-workspace-area">
+          <div id="workspace-editor-panel">
+            <!-- Welcome Container inside main workspace body -->
+            <div class="welcome-container">
+              <img class="welcome-logo-large" src="/src/assets/logo.png" alt="Krims Code Logo Large" />
+              <h1 class="welcome-title">KRIMS CODE IDE</h1>
+              <p class="welcome-subtitle">A professional development workspace powered by Krims AI</p>
+              
+              <div class="welcome-actions-list">
+                <button id="welcome-open-btn" class="welcome-action-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Open Workspace Folder...
+                </button>
+                <button id="welcome-new-btn" class="welcome-action-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                  Create New File...
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Absolute bottom Status Bar -->
+      <div id="status-bar">
+        <div class="status-left">
+          <div class="status-item status-remote-badge" id="status-remote-btn" title="Remote Host">
+            <svg class="status-icon" viewBox="0 0 100 100" width="12" height="12">
+              <path fill="currentColor" d="M 30,20 L 15,50 L 30,80 L 40,70 L 30,50 L 40,30 Z M 70,20 L 60,30 L 70,50 L 60,70 L 70,80 L 85,50 Z"/>
+            </svg>
+          </div>
+          <div class="status-item status-branch" id="status-git-branch" title="Checkout Branch">
+            <svg class="status-icon" viewBox="0 0 24 24" width="11" height="11">
+              <path fill="currentColor" d="M18 15c-.9 0-1.7.5-2.1 1.2l-3.2-1.6c.2-.5.3-1 .3-1.6s-.1-1.1-.3-1.6l3.2-1.6c.4.7 1.2 1.2 2.1 1.2 1.4 0 2.5-1.1 2.5-2.5S19.4 6 18 6s-2.5 1.1-2.5 2.5c0 .6.2 1.1.4 1.6L12.7 11.7C12.3 11 11.5 10.5 10.6 10.5S8.9 11 8.5 11.7L5.3 10.1C5.5 9.6 5.6 9.1 5.6 8.5 5.6 7.1 4.5 6 3.1 6S.6 7.1.6 8.5 1.7 11 3.1 11c.9 0 1.7-.5 2.1-1.2l3.2 1.6c-.2.5-.3 1-.3 1.6s.1 1.1.3 1.6l-3.2 1.6C4.8 15 4 14.5 3.1 14.5c-1.4 0-2.5 1.1-2.5 2.5s1.1 2.5 2.5 2.5 2.5-1.1 2.5-2.5c0-.6-.2-1.1-.4-1.6l3.2-1.6c.4.7 1.2 1.2 2.1 1.2z"/>
+            </svg>
+            <span class="branch-name" id="status-branch-name">main</span>
+            <span class="sync-icon" id="status-git-sync" title="Synchronize Changes">⟳</span>
+          </div>
+          <div class="status-item status-problems" id="status-problems-indicator" title="Problems">
+            <span class="problem-error">ⓧ 3</span>
+            <span class="problem-warning">⚠️ 0</span>
+          </div>
+        </div>
+        
+        <div class="status-right">
+          <div class="status-item status-author-badge" id="status-git-author" title="Git blame current line">
+            <svg class="status-icon" viewBox="0 0 24 24" width="10" height="10" style="margin-right: 4px;">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span id="status-author-text">Krylo-60 (21 hours ago)</span>
+          </div>
+          <div class="status-item" id="status-line-col" title="Go to Line/Col">Ln 17, Col 1</div>
+          <div class="status-item" id="status-spaces" title="Select Indentation">Spaces: 2</div>
+          <div class="status-item" id="status-encoding" title="Select Encoding">UTF-8</div>
+          <div class="status-item" id="status-eol" title="Select End of Line Sequence">LF</div>
+          <div class="status-item" id="status-language" title="Select Language Mode">{} HTML</div>
+          <div class="status-item status-live" id="status-go-live" title="Go Live (Click to run local dev/preview server)">
+            <svg class="status-icon" viewBox="0 0 24 24" width="11" height="11" style="margin-right: 4px;">
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+              <path d="M12 7a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7z" fill="currentColor"/>
+              <path d="M5 12a7 7 0 0 0 7 7v-2a5 5 0 0 1-5-5z" fill="currentColor"/>
+              <path d="M12 3a9 9 0 0 1 9 9h2A11 11 0 0 0 12 1z" fill="currentColor"/>
+              <path d="M1 12A11 11 0 0 0 12 23v-2a9 9 0 0 1-9-9z" fill="currentColor"/>
+            </svg>
+            <span>Go Live</span>
+          </div>
+          <div class="status-item" id="status-notifications" title="Notifications">
+            <svg class="status-icon" viewBox="0 0 24 24" width="11" height="11">
+              <path fill="currentColor" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

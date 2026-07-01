@@ -1,0 +1,38 @@
+diff --git a/package.json b/package.json
+index bca8f01..c60c822 100644
+--- a/package.json
++++ b/package.json
+@@ -7,4 +7,5 @@
+     "build": "vite build",
+     "preview": "vite preview",
+-    "tauri": "tauri"
++    "tauri": "tauri",
++    "test:e2e": "playwright test --config=tests/e2e/config/playwright.config.js"
+   },
+diff --git a/vite.config.js b/vite.config.js
+index 1d9c228..87ecb11 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -3,2 +3,3 @@
+ export default defineConfig({
++  base: "./",
+   clearScreen: false,
+diff --git a/src-tauri/capabilities/default.json b/src-tauri/capabilities/default.json
+index 8e30b35..3f8e5f2 100644
+--- a/src-tauri/capabilities/default.json
++++ b/src-tauri/capabilities/default.json
+@@ -28,2 +28,14 @@
+     },
++    {
++      "identifier": "fs:allow-remove",
++      "allow": [{ "path": "**" }]
++    },
++    {
++      "identifier": "fs:allow-rename",
++      "allow": [{ "path": "**" }]
++    },
++    {
++      "identifier": "fs:allow-copy",
++      "allow": [{ "path": "**" }]
++    },
+     {

@@ -1,0 +1,206 @@
+{
+  "$schema": "../gen/schemas/capability.json",
+  "identifier": "default",
+  "description": "Default capabilities for Aether AI Desktop IDE",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    {
+      "identifier": "fs:allow-read-text-file",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-read-dir",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-write-file",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-stat",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-remove",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-rename",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "fs:allow-copy-file",
+      "allow": [{ "path": "**" }]
+    },
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "aether-ai",
+          "cmd": "aether-ai",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "aether-ai.cmd",
+          "cmd": "aether-ai.cmd",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "krims-code",
+          "cmd": "krims-code",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "krims-code.cmd",
+          "cmd": "krims-code.cmd",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "powershell",
+          "cmd": "powershell",
+          "args": ["-Command", { "validator": ".*" }]
+        },
+        {
+          "name": "cmd",
+          "cmd": "cmd",
+          "args": ["/c", { "validator": ".*" }]
+        },
+        {
+          "name": "bash",
+          "cmd": "bash",
+          "args": ["-c", { "validator": ".*" }]
+        },
+        {
+          "name": "sh",
+          "cmd": "sh",
+          "args": ["-c", { "validator": ".*" }]
+        },
+        {
+          "name": "node",
+          "cmd": "node",
+          "args": ["-v"]
+        },
+        {
+          "name": "npm",
+          "cmd": "npm",
+          "args": ["-v"]
+        },
+        {
+          "name": "python",
+          "cmd": "python",
+          "args": ["--version"]
+        },
+        {
+          "name": "pip",
+          "cmd": "pip",
+          "args": ["--version"]
+        },
+        {
+          "name": "cargo",
+          "cmd": "cargo",
+          "args": ["--version"]
+        },
+        {
+          "name": "rustc",
+          "cmd": "rustc",
+          "args": ["--version"]
+        },
+        {
+          "name": "git",
+          "cmd": "git",
+          "args": [{ "validator": ".*" }]
+        }
+      ]
+    },
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        {
+          "name": "aether-ai",
+          "cmd": "aether-ai",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "aether-ai.cmd",
+          "cmd": "aether-ai.cmd",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "krims-code",
+          "cmd": "krims-code",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "krims-code.cmd",
+          "cmd": "krims-code.cmd",
+          "args": ["--prompt", { "validator": ".*" }]
+        },
+        {
+          "name": "powershell",
+          "cmd": "powershell",
+          "args": ["-Command", { "validator": ".*" }]
+        },
+        {
+          "name": "cmd",
+          "cmd": "cmd",
+          "args": ["/c", { "validator": ".*" }]
+        },
+        {
+          "name": "bash",
+          "cmd": "bash",
+          "args": ["-c", { "validator": ".*" }]
+        },
+        {
+          "name": "sh",
+          "cmd": "sh",
+          "args": ["-c", { "validator": ".*" }]
+        },
+        {
+          "name": "node",
+          "cmd": "node",
+          "args": ["-v"]
+        },
+        {
+          "name": "npm",
+          "cmd": "npm",
+          "args": ["-v"]
+        },
+        {
+          "name": "python",
+          "cmd": "python",
+          "args": ["--version"]
+        },
+        {
+          "name": "pip",
+          "cmd": "pip",
+          "args": ["--version"]
+        },
+        {
+          "name": "cargo",
+          "cmd": "cargo",
+          "args": ["--version"]
+        },
+        {
+          "name": "rustc",
+          "cmd": "rustc",
+          "args": ["--version"]
+        },
+        {
+          "name": "git",
+          "cmd": "git",
+          "args": [{ "validator": ".*" }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether AI Desktop IDE - Mock App</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div id="app-header">
+    <div id="header-title">Aether AI Desktop IDE</div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span id="status-indicator-label">SYSTEM ONLINE</span>
+      <div id="status-indicator" style="width: 10px; height: 10px; border-radius: 50%; background-color: #00ffcc; box-shadow: 0 0 5px #00ffcc;"></div>
+    </div>
+  </div>
+
+  <div id="app-container">
+    <!-- Left Panel: File Explorer -->
+    <div id="explorer-panel" class="panel">
+      <div class="panel-header">
+        <span>FILE EXPLORER</span>
+        <div style="display: flex; gap: 5px;">
+          <button id="explorer-collapse" title="Collapse Panel">◀</button>
+          <button id="explorer-new-file" title="New File">+</button>
+          <button id="explorer-refresh" title="Refresh">↻</button>
+        </div>
+      </div>
+      <div id="explorer-content" class="panel-content">
+        <!-- Tree nodes will render here dynamically -->
+      </div>
+    </div>
+
+    <!-- Left Resizer Handle -->
+    <div id="left-resizer" class="resizer-handle"></div>
+
+    <!-- Center Panel: Monaco Editor -->
+    <div id="editor-panel" class="panel">
+      <div id="editor-tab-header">
+        <!-- File tabs will render here -->
+      </div>
+      <div id="monaco-container">
+        <!-- Editor text area overlay -->
+        <textarea id="monaco-textarea" placeholder="// Select a file from explorer to edit..."></textarea>
+        <!-- Highlights overlay -->
+        <div id="monaco-renderer"></div>
+
+        <!-- Overlays -->
+        <div id="binary-warning" class="overlay overlay-hidden">
+          <h3>Binary file cannot be read</h3>
+          <p>This editor does not support editing binary files.</p>
+        </div>
+        <div id="load-error-overlay" class="overlay overlay-hidden">
+          <h3>Failed to load file</h3>
+          <p id="load-error-msg"></p>
+          <button id="load-error-retry">Retry</button>
+        </div>
+        <div id="write-error-banner" class="banner overlay-hidden">
+          Failed to save file. Disk full or permission denied.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Resizer Handle -->
+    <div id="right-resizer" class="resizer-handle"></div>
+
+    <!-- Right Panel: Console -->
+    <div id="console-panel" class="panel">
+      <div class="panel-header">
+        <span>AETHER STREAM CONSOLE</span>
+        <div style="display: flex; gap: 5px; align-items: center;">
+          <button id="console-collapse" title="Collapse Panel">▶</button>
+          <label style="font-size: 10px; color: var(--muted-text); display: flex; align-items: center; gap: 3px;">
+            <input type="checkbox" id="console-auto-clear" /> Clear on load
+          </label>
+          <button id="console-clear" title="Clear Console">Clear</button>
+          <button id="console-kill" title="Kill Command">Stop</button>
+          <div id="console-status"></div>
+        </div>
+      </div>
+      <div id="console-output" class="panel-content">
+        <!-- Process stdout/stderr will stream here -->
+      </div>
+      <div class="console-input-container">
+        <span class="console-prompt">&gt;</span>
+        <input type="text" id="console-input" placeholder="Ask Aether AI..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog overlay for unsaved changes -->
+  <div id="unsaved-modal" class="modal overlay-hidden">
+    <div class="modal-content">
+      <h3>Unsaved changes</h3>
+      <p>You have unsaved changes in <span id="unsaved-file-name">file</span>. Discard or Save?</p>
+      <div class="modal-buttons">
+        <button id="unsaved-save">Save & Continue</button>
+        <button id="unsaved-discard">Discard changes</button>
+        <button id="unsaved-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
