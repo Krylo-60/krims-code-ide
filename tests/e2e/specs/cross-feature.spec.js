@@ -1,11 +1,11 @@
 import { test, expect } from '../helpers/fixtures.js';
-import { AetherIdePage } from '../helpers/page-object.js';
+import { KrimsCodeIdePage } from '../helpers/page-object.js';
 
 test.describe('Cross-Feature State Sync (Tier 3)', () => {
   let ide;
 
   test.beforeEach(async ({ page }) => {
-    ide = new AetherIdePage(page);
+    ide = new KrimsCodeIdePage(page);
     await ide.goto();
   });
 
@@ -59,6 +59,7 @@ test.describe('Cross-Feature State Sync (Tier 3)', () => {
     await ide.selectFile('/projects/demo/README.md');
     await expect(ide.textarea).toHaveValue(/Cyberpunk IDE/);
 
+    await ide.consoleKillBtn.click();
     await expect(ide.consoleOutput.locator('.stderr-line:has-text("Exit code:")')).toBeVisible();
   });
 

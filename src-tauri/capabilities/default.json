@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/capability.json",
   "identifier": "default",
-  "description": "Default capabilities for Aether AI Desktop IDE",
+  "description": "Default capabilities for Krims Code IDE",
   "windows": ["main"],
   "permissions": [
     "core:default",

@@ -1,4 +1,4 @@
-# Aether AI Desktop IDE — Test Verification Matrix (`TEST_READY.md`)
+# Krims Code Desktop IDE — Test Verification Matrix (`TEST_READY.md`)
 
 This document attests to the readiness, commands, and coverage checklist of the E2E test suite. All 50 tests are fully implemented, verified, and passing.
 

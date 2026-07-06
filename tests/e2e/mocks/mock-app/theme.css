@@ -378,3 +378,10 @@ button:hover {
 .modal-buttons button {
   padding: 5px 15px;
 }
+
+/* Keep collapsed panels in the CSS grid flow */
+.panel.overlay-hidden {
+  display: flex !important;
+  visibility: hidden;
+  pointer-events: none;
+}

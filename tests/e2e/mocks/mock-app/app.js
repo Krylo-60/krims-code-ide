@@ -64,9 +64,9 @@
   // Load custom configuration if present (TC-R04)
   async function loadConfig() {
     try {
-      const configExists = await invokeTauri('plugin:fs|exists', { path: '/projects/demo/.aether-config.json' });
+      const configExists = await invokeTauri('plugin:fs|exists', { path: '/projects/demo/.krims-config.json' });
       if (configExists) {
-        const configText = await invokeTauri('plugin:fs|read_text_file', { path: '/projects/demo/.aether-config.json' });
+        const configText = await invokeTauri('plugin:fs|read_text_file', { path: '/projects/demo/.krims-config.json' });
         const config = JSON.parse(configText);
         if (config.accentColor) {
           document.documentElement.style.setProperty('--accent-color', config.accentColor);
@@ -240,7 +240,7 @@
   async function refreshExplorer() {
     explorerContent.innerHTML = '';
     try {
-      await renderDirectory('/projects/demo', explorerContent, 0);
+      await renderDirectory('/projects', explorerContent, 0);
     } catch (e) {
       explorerContent.innerHTML = `<div class="stderr-line">Failed to read root directory.</div>`;
     }
@@ -435,7 +435,7 @@
       const keywords = /\b(const|let|var|function|return|if|else|for|while|import|export|class|async|await)\b/g;
       html = html.replace(keywords, '<span class="token keyword">$1</span>');
       html = html.replace(/("[^"]*"|'[^']*'|`[^`]*`)/g, '<span class="token string">$1</span>');
-      html = html.replace(/\b(console|window|document)\b/g, '<span class="token javascript">$1</span>');
+      html = html.replace(/\b(console|window|document)\b/g, '<span class="token keyword">$1</span>');
     } else if (activeFilePath.endsWith('.css')) {
       const selectors = /([.#a-zA-Z0-9_\-\*:\s]+)(?=\s*\{)/g;
       html = html.replace(selectors, '<span class="token css">$1</span>');
@@ -455,7 +455,7 @@
 
   // --- CONSOLE PROCESS INTEGRATION ---
   async function executeConsoleCommand(cmdString) {
-    appendConsoleLine(`> ${cmdString}`, 'stdout-line');
+    appendConsoleLine(`> ${cmdString}`, 'command-line');
     
     // Command Parser / Direct Commands
     if (cmdString.startsWith('/theme accent ')) {

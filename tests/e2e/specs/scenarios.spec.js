@@ -1,11 +1,11 @@
 import { test, expect } from '../helpers/fixtures.js';
-import { AetherIdePage } from '../helpers/page-object.js';
+import { KrimsCodeIdePage } from '../helpers/page-object.js';
 
 test.describe('Real-World Developer Workflows (Tier 4)', () => {
   let ide;
 
   test.beforeEach(async ({ page }) => {
-    ide = new AetherIdePage(page);
+    ide = new KrimsCodeIdePage(page);
     await ide.goto();
   });
 
@@ -62,10 +62,10 @@ test.describe('Real-World Developer Workflows (Tier 4)', () => {
   });
 
   test('TC-R04: Custom Workspace Accent Mapping', async ({ page }) => {
-    await ide.setVfsFile('/projects/demo/.aether-config.json', JSON.stringify({ accentColor: '#ff0055' }));
+    await ide.setVfsFile('/projects/demo/.krims-config.json', JSON.stringify({ accentColor: '#ff0055' }));
     
     await page.reload();
-    ide = new AetherIdePage(page);
+    ide = new KrimsCodeIdePage(page);
 
     const currentAccent = await page.evaluate(() => 
       getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim()

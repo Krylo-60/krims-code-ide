@@ -6,16 +6,37 @@
  */
 (function () {
   // 1. Virtual Filesystem (VFS)
-  const virtualFs = {
+  const defaultFs = {
     "/projects/demo": { isDir: true },
     "/projects/demo/src": { isDir: true },
     "/projects/demo/src/components": { isDir: true },
     "/projects/demo/src/main.js": { isDir: false, content: 'console.log("Hello, Aether AI!");' },
+    "/projects/demo/main.js": { isDir: false, content: 'console.log("Hello, Aether AI!");' },
     "/projects/demo/package.json": { isDir: false, content: '{\n  "name": "aether-demo",\n  "version": "1.0.0"\n}' },
     "/projects/demo/README.md": { isDir: false, content: '# Cyberpunk IDE\nLoaded successfully.' },
     "/projects/demo/src/styles.css": { isDir: false, content: ':root {\n  --accent: #00ffcc;\n}' },
     "/projects/demo/src/components/explorer.js": { isDir: false, content: '// File explorer component' }
   };
+
+  let virtualFs = defaultFs;
+  try {
+    const savedFs = sessionStorage.getItem('__E2E_VFS__');
+    if (savedFs) {
+      virtualFs = JSON.parse(savedFs);
+    } else {
+      sessionStorage.setItem('__E2E_VFS__', JSON.stringify(defaultFs));
+    }
+  } catch (e) {
+    console.error('[Tauri Mock] Failed to load VFS from sessionStorage:', e);
+  }
+
+  function saveVfs() {
+    try {
+      sessionStorage.setItem('__E2E_VFS__', JSON.stringify(virtualFs));
+    } catch (e) {
+      console.error('[Tauri Mock] Failed to save VFS to sessionStorage:', e);
+    }
+  }
 
   // Helper to normalize paths
   function normalizePath(path) {
@@ -25,6 +46,17 @@
       p = p.slice(0, -1);
     }
     return p;
+  }
+
+  function ensureParentDirs(filePath) {
+    const parts = filePath.split('/');
+    let currentPath = '';
+    for (let i = 1; i < parts.length - 1; i++) {
+      currentPath += '/' + parts[i];
+      if (!virtualFs[currentPath]) {
+        virtualFs[currentPath] = { isDir: true };
+      }
+    }
   }
 
   // 2. Mock Event Listeners Registry
@@ -93,6 +125,12 @@
         "  --version, -v  Display current version",
         "  --help, -h     Show this help documentation"
       ];
+    } else if (normalizedPrompt.includes("run script.js")) {
+      outputLines = [
+        "Aether AI execution started",
+        "Running script.js...",
+        "Output: script completed successfully."
+      ];
     } else if (normalizedPrompt.includes("code") || normalizedPrompt.includes("function") || normalizedPrompt.includes("script.js")) {
       outputLines = [
         "Analyzing workspace structure...",
@@ -135,12 +173,6 @@
           content: "// File explorer component with custom icons\nconsole.log('Icons added');"
         };
       }, 50);
-    } else if (normalizedPrompt.includes("run script.js")) {
-      outputLines = [
-        "Aether AI execution started",
-        "Running script.js...",
-        "Output: script completed successfully."
-      ];
     } else if (normalizedPrompt.includes("init workspace")) {
       outputLines = [
         "Scaffolding project structure...",
@@ -155,6 +187,11 @@
         virtualFs["/projects/demo/src/main.js"] = { isDir: false, content: "// Scaffolded main.js" };
         virtualFs["/projects/demo/package.json"] = { isDir: false, content: "{\n  \"name\": \"scaffolded-app\"\n}" };
       }, 50);
+    } else if (normalizedPrompt.includes("long response")) {
+      outputLines = [];
+      for (let i = 0; i < 200; i++) {
+        outputLines.push(`[aether-ai] Streaming long neural block line ${i}...`);
+      }
     } else {
       outputLines = [
         `[aether-ai] Connected to neural core.`,
@@ -208,6 +245,7 @@
 
     if (cmd === "plugin:fs|write_text_file" || cmd === "plugin:fs|writeTextFile") {
       const path = normalizePath(args.path);
+      ensureParentDirs(path);
       let contentStr = "";
       if (typeof args.contents === "string") {
         contentStr = args.contents;
@@ -215,6 +253,7 @@
         contentStr = new TextDecoder().decode(new Uint8Array(args.contents));
       }
       virtualFs[path] = { isDir: false, content: contentStr };
+      saveVfs();
       return;
     }
 
@@ -226,6 +265,7 @@
     if (cmd === "plugin:fs|mkdir") {
       const path = normalizePath(args.path);
       virtualFs[path] = { isDir: true };
+      saveVfs();
       return;
     }
 
@@ -233,6 +273,7 @@
       const path = normalizePath(args.path);
       if (virtualFs[path]) {
         delete virtualFs[path];
+        saveVfs();
         return;
       }
       throw new Error(`File not found: ${path}`);
@@ -356,10 +397,10 @@
 
   window.__E2E_FS_MOCK__ = {
     files: virtualFs,
-    setFile: (path, content) => { virtualFs[path] = { isDir: false, content }; },
+    setFile: (path, content) => { ensureParentDirs(path); virtualFs[path] = { isDir: false, content }; saveVfs(); },
     getFile: (path) => virtualFs[path]?.content,
-    deleteFile: (path) => { delete virtualFs[path]; },
-    setDirectory: (path) => { virtualFs[path] = { isDir: true }; },
+    deleteFile: (path) => { delete virtualFs[path]; saveVfs(); },
+    setDirectory: (path) => { ensureParentDirs(path + '/dummy.txt'); virtualFs[path] = { isDir: true }; saveVfs(); },
     emitEvent: (name, payload) => window.mockTauriEmit(name, payload)
   };
 

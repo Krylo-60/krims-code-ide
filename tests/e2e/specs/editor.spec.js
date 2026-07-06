@@ -1,11 +1,11 @@
 import { test, expect } from '../helpers/fixtures.js';
-import { AetherIdePage } from '../helpers/page-object.js';
+import { KrimsCodeIdePage } from '../helpers/page-object.js';
 
 test.describe('Monaco Editor (F3 Specs)', () => {
   let ide;
 
   test.beforeEach(async ({ page }) => {
-    ide = new AetherIdePage(page);
+    ide = new KrimsCodeIdePage(page);
     await ide.goto();
   });
 

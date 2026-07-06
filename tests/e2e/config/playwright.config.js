@@ -40,7 +40,7 @@ export default defineConfig({
   webServer: {
     command: `node "${serverPath}"`,
     url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 30000,
   },
 });

@@ -1,6 +1,6 @@
-# Aether AI Desktop IDE Shell
+# Krims Code Desktop IDE Shell
 
-This is the desktop IDE shell for Aether AI, implemented as a Tauri 2.0 desktop shell wrapping a Vite + Vanilla JS frontend.
+This is the desktop IDE shell for Krims Code, implemented as a Tauri 2.0 desktop shell wrapping a Vite + Vanilla JS frontend.
 
 ## Workspace Setup
 

@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-export class AetherIdePage {
+export class KrimsCodeIdePage {
   constructor(page) {
     this.page = page;
     

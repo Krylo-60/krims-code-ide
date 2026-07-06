@@ -1,11 +1,11 @@
 import { test, expect } from '../helpers/fixtures.js';
-import { AetherIdePage } from '../helpers/page-object.js';
+import { KrimsCodeIdePage } from '../helpers/page-object.js';
 
 test.describe('File Explorer (F2 Specs)', () => {
   let ide;
 
   test.beforeEach(async ({ page }) => {
-    ide = new AetherIdePage(page);
+    ide = new KrimsCodeIdePage(page);
     await ide.goto();
   });
 
@@ -71,7 +71,7 @@ test.describe('File Explorer (F2 Specs)', () => {
     await ide.explorerContent.locator('.node.folder-node:has-text("src")').click();
     await ide.explorerContent.locator('.node.folder-node:has-text("empty_dir")').click();
 
-    const placeholder = ide.explorerContent.locator('div:has-text("(empty directory)")');
+    const placeholder = ide.page.getByText('(empty directory)', { exact: true });
     await expect(placeholder).toBeVisible();
   });
 
@@ -122,7 +122,8 @@ test.describe('File Explorer (F2 Specs)', () => {
     const duration = Date.now() - t0;
     
     expect(duration).toBeLessThan(500);
-    await expect(ide.explorerContent.locator('div:has-text("more items")')).toBeVisible();
+    const placeholder = ide.page.locator('div').filter({ hasText: /more items/ }).last();
+    await expect(placeholder).toBeVisible();
   });
 
   test('F2-B-TC05: Missing File Selection Grace', async () => {

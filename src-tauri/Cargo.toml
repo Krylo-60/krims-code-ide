@@ -2,7 +2,7 @@
 name = "krims-code-ide"
 version = "0.1.0"
 description = "Krims Code IDE Desktop Shell"
-authors = ["Aether Team"]
+authors = ["Krims Code Team"]
 edition = "2021"
 
 

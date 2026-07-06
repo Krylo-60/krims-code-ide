@@ -10,6 +10,8 @@
   <div id="app-header">
     <div id="header-title">Aether AI Desktop IDE</div>
     <div style="display: flex; align-items: center; gap: 10px;">
+      <button id="explorer-collapse" title="Collapse Panel">◀ Explorer</button>
+      <button id="console-collapse" title="Collapse Panel">Console ▶</button>
       <span id="status-indicator-label">SYSTEM ONLINE</span>
       <div id="status-indicator" style="width: 10px; height: 10px; border-radius: 50%; background-color: #00ffcc; box-shadow: 0 0 5px #00ffcc;"></div>
     </div>
@@ -21,7 +23,6 @@
       <div class="panel-header">
         <span>FILE EXPLORER</span>
         <div style="display: flex; gap: 5px;">
-          <button id="explorer-collapse" title="Collapse Panel">◀</button>
           <button id="explorer-new-file" title="New File">+</button>
           <button id="explorer-refresh" title="Refresh">↻</button>
         </div>
@@ -69,7 +70,6 @@
       <div class="panel-header">
         <span>AETHER STREAM CONSOLE</span>
         <div style="display: flex; gap: 5px; align-items: center;">
-          <button id="console-collapse" title="Collapse Panel">▶</button>
           <label style="font-size: 10px; color: var(--muted-text); display: flex; align-items: center; gap: 3px;">
             <input type="checkbox" id="console-auto-clear" /> Clear on load
           </label>

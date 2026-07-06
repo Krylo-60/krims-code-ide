@@ -1,6 +1,6 @@
-# Aether AI Desktop IDE — E2E Test Infrastructure (`TEST_INFRA.md`)
+# Krims Code Desktop IDE — E2E Test Infrastructure (`TEST_INFRA.md`)
 
-This document outlines the testing philosophy, features inventory, test architecture, and coverage thresholds for the Aether AI Desktop IDE.
+This document outlines the testing philosophy, features inventory, test architecture, and coverage thresholds for the Krims Code Desktop IDE.
 
 ---
 
@@ -22,7 +22,7 @@ Our test suite is structured around 4 major frontend features:
 1. **UI Layout & Cyberpunk Theme**: Enforces grid-template rendering, border accents, collapse/expand panels, resizer dragging, constraints (min/max widths), and cyberpunk styling variable preservation.
 2. **File Explorer (Left Panel)**: Visualizes directory structures, node expands/collapses, new file prompts, indentation wrapping, and emits `file-selected` events.
 3. **Monaco Editor (Center Panel)**: Listens for file selections, loads contents, saves changes with `Ctrl+S`, highlights syntax, blocks binary file formats, prompts reload alerts for disk conflicts, and alerts on write failures.
-4. **Aether Stream Console (Right Panel)**: Spawns the `aether-ai` CLI, streams command output, displays spinner/busy status, captures stderr errors, terminates process execution on demand, escapes shell arguments, and maintains command history.
+4. **Krims Code Stream Console (Right Panel)**: Spawns the `krims-code` CLI, streams command output, displays spinner/busy status, captures stderr errors, terminates process execution on demand, escapes shell arguments, and maintains command history.
 
 ---
 
