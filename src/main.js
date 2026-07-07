@@ -2,21 +2,54 @@ import "./styles/theme.css";
 import { open } from "@tauri-apps/plugin-dialog";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Command } from "@tauri-apps/plugin-shell";
+import { writeTextFile } from "@tauri-apps/plugin-fs";
 import { buildFileTree } from "./components/explorer.js";
 import { initEditor } from "./components/editor.js";
 import { initConsole } from "./components/console.js";
+import { initExtensions } from "./components/extensions.js";
 
 const appWindow = getCurrentWindow();
 
 console.log("Krims Code IDE: System boot...");
 initEditor();
 initConsole();
+initExtensions();
 
 // Action handlers
 async function handleNewFile() {
-  const filename = prompt("Enter new file name:");
+  if (!currentWorkspacePath) {
+    alert("Please open a workspace folder first!");
+    return;
+  }
+  const filename = prompt("Enter new file name (e.g. index.html, main.js, app.py):");
   if (filename) {
-    alert(`File created: ${filename}\nNext step: We will build the Monaco Editor integration!`);
+    try {
+      const separator = currentWorkspacePath.includes("\\") ? "\\" : "/";
+      const newFilePath = `${currentWorkspacePath}${separator}${filename}`;
+      
+      // Create empty file on disk
+      await writeTextFile(newFilePath, "");
+      
+      // Re-render Explorer sidebar tree to display the new file
+      const sectionContent = document.querySelector(".pane-section-content");
+      if (sectionContent) {
+        sectionContent.innerHTML = `
+          <div style="font-size: 11px; padding: 4px; color: var(--text-secondary); margin-bottom: 8px;">
+            📁 ${currentWorkspacePath.split(/[\\/]/).pop()}
+          </div>
+        `;
+        const tree = await buildFileTree(currentWorkspacePath);
+        sectionContent.appendChild(tree);
+      }
+      
+      // Dispatch file-selected event to load it in Monaco Editor immediately
+      const fileEvent = new CustomEvent("file-selected", {
+        detail: { filePath: newFilePath }
+      });
+      window.dispatchEvent(fileEvent);
+    } catch (err) {
+      alert(`Error creating file: ${err.message || err}`);
+    }
   }
 }
 
@@ -32,6 +65,7 @@ async function handleOpenFolder() {
     if (selected) {
       console.log("Workspace selected:", selected);
       currentWorkspacePath = selected;
+      window.currentWorkspacePath = selected;
       
       // Update explorer panel header state to show the folder name
       const folderName = selected.split(/[\\/]/).pop() || selected;
@@ -76,9 +110,11 @@ const sidebar = document.getElementById("sidebar");
 const sidebarTitle = document.getElementById("sidebar-title");
 const explorerPane = document.getElementById("pane-explorer");
 const searchPane = document.getElementById("pane-search");
+const extensionsPane = document.getElementById("pane-extensions");
 
 const activityExplorer = document.getElementById("activity-explorer");
 const activitySearch = document.getElementById("activity-search");
+const activityExtensions = document.getElementById("activity-extensions");
 
 const sidebarCloseBtn = document.getElementById("sidebar-close-x-btn");
 const titleToggleSidebarBtn = document.getElementById("toggle-sidebar-btn");
@@ -103,6 +139,11 @@ function showSidebarPane(paneName) {
   // Hide all panes
   explorerPane.classList.add("hidden");
   searchPane.classList.add("hidden");
+  if (extensionsPane) extensionsPane.classList.add("hidden");
+  
+  // Clean up dynamic placeholder if present
+  const panePlaceholder = document.getElementById("pane-dynamic-placeholder");
+  if (panePlaceholder) panePlaceholder.classList.add("hidden");
   
   if (paneName === "explorer") {
     sidebarTitle.textContent = "EXPLORER";
@@ -115,6 +156,10 @@ function showSidebarPane(paneName) {
     // Auto focus search field
     const searchInput = document.querySelector(".search-sidebar-input");
     if (searchInput) searchInput.focus();
+  } else if (paneName === "extensions") {
+    sidebarTitle.textContent = "EXTENSIONS";
+    if (extensionsPane) extensionsPane.classList.remove("hidden");
+    if (activityExtensions) activityExtensions.classList.add("active");
   }
 }
 
@@ -143,8 +188,20 @@ if (activitySearch) {
   });
 }
 
+if (activityExtensions) {
+  activityExtensions.addEventListener("click", () => {
+    if (sidebar.classList.contains("collapsed")) {
+      showSidebarPane("extensions");
+    } else if (activityExtensions.classList.contains("active")) {
+      sidebar.classList.add("collapsed");
+    } else {
+      showSidebarPane("extensions");
+    }
+  });
+}
+
 // Set up placeholder alerts for other activity items to make them interactive
-const otherActivityIds = ["activity-git", "activity-debug", "activity-remote", "activity-extensions", "activity-testing", "activity-github"];
+const otherActivityIds = ["activity-git", "activity-debug", "activity-remote", "activity-testing", "activity-github"];
 otherActivityIds.forEach(id => {
   const element = document.getElementById(id);
   if (element) {

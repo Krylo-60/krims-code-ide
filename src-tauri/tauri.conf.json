@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/schema.json",
   "productName": "Krims Code IDE",
   "version": "0.1.0",
-  "identifier": "com.krims.code.ide",
+  "identifier": "com.krims.code.ide.v2",
   "build": {
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build",

@@ -51,27 +51,30 @@ export function initConsole() {
 
       try {
         let childProcess;
+        const isWindows = navigator.userAgent.includes("Windows");
+        const options = {};
+
+        // If a workspace folder is open, run the process in that working directory
+        if (window.currentWorkspacePath) {
+          options.cwd = window.currentWorkspacePath;
+        }
         
         if (mainCommand === "krims-code") {
-          // GCM allows "krims-code" or "krims-code.cmd" on Windows. We use .cmd wrapper to be safe.
-          const isWindows = navigator.userAgent.includes("Windows");
           const cmdName = isWindows ? "krims-code.cmd" : "krims-code";
-          
-          // Re-assemble prompts correctly
           let promptVal = rawArgs.join(" ");
           if (promptVal.startsWith("--prompt")) {
             promptVal = promptVal.replace("--prompt", "").trim();
           }
           
           writeLogLine("⚡ Querying Krims AI Router...", "info");
-          childProcess = await Command.create(cmdName, ["--prompt", promptVal]);
-        } else if (mainCommand === "git") {
-          childProcess = await Command.create("git", rawArgs);
-        } else if (["node", "npm", "python", "pip", "cargo", "rustc"].includes(mainCommand)) {
-          childProcess = await Command.create(mainCommand, rawArgs);
+          childProcess = await Command.create(cmdName, ["--prompt", promptVal], options);
         } else {
-          writeLogLine(`❌ Command '${mainCommand}' is not registered or allowed by security policy.`, "err");
-          return;
+          // Execute commands directly inside a native shell session (PowerShell on Windows, Bash on Unix)
+          if (isWindows) {
+            childProcess = await Command.create("powershell", ["-Command", commandString], options);
+          } else {
+            childProcess = await Command.create("bash", ["-c", commandString], options);
+          }
         }
 
         // Run command asynchronously and hook streams

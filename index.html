@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Krims Code IDE</title>
     <link rel="stylesheet" href="/src/styles/theme.css" />
-    <!-- Monaco Editor Loader -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
   </head>
   <body>
     <div id="app-container">
@@ -140,6 +138,13 @@
               <div class="pane-section-header">SEARCH WORKSPACE</div>
               <div class="pane-section-content">
                 <input type="text" class="search-sidebar-input" placeholder="Search..." />
+              </div>
+            </div>
+            <!-- Extensions Pane -->
+            <div id="pane-extensions" class="sidebar-pane-view hidden">
+              <div class="pane-section-header">EXTENSIONS MARKETPLACE</div>
+              <div class="pane-section-content" id="extensions-list" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+                <!-- Extensions list rendered in JS -->
               </div>
             </div>
           </div>

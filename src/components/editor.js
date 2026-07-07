@@ -1,6 +1,7 @@
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
 let editorInstance = null;
+let isScriptLoading = false;
 let activeFilePath = null;
 let saveTimeout = null;
 
@@ -35,6 +36,37 @@ function getLanguageFromExtension(fileName) {
   }
 }
 
+// Dynamic Monaco script loader
+function loadMonacoScript() {
+  return new Promise((resolve, reject) => {
+    if (window.require) {
+      resolve();
+      return;
+    }
+    if (isScriptLoading) {
+      const interval = setInterval(() => {
+        if (window.require) {
+          clearInterval(interval);
+          resolve();
+        }
+      }, 100);
+      return;
+    }
+    isScriptLoading = true;
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js";
+    script.onload = () => {
+      isScriptLoading = false;
+      resolve();
+    };
+    script.onerror = (err) => {
+      isScriptLoading = false;
+      reject(err);
+    };
+    document.head.appendChild(script);
+  });
+}
+
 export function initEditor() {
   const editorWorkspace = document.getElementById("editor-workspace-area");
   const editorPanel = document.getElementById("workspace-editor-panel");
@@ -53,6 +85,9 @@ export function initEditor() {
       const content = await readTextFile(filePath);
       const fileName = filePath.split(/[\\/]/).pop();
       const language = getLanguageFromExtension(fileName);
+
+      // Ensure Monaco is loaded
+      await loadMonacoScript();
 
       // Initialize Monaco Editor if not already initialized
       if (!editorInstance && window.require) {

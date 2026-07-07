@@ -709,3 +709,82 @@ body {
   color: #00ffcc;
 }
 
+/* ==========================================================================
+   Extensions Pane Styles
+   ========================================================================== */
+.extension-card {
+  background-color: #0c0c10;
+  border: 1px solid #1a1a24;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+}
+
+.extension-card:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 122, 204, 0.15);
+}
+
+.extension-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.extension-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.extension-version {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.extension-desc {
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.extension-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.extension-author {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.extension-btn {
+  background-color: #222233;
+  color: #ffffff;
+  border: none;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.extension-btn:hover {
+  background-color: var(--accent-color);
+  box-shadow: 0 0 8px rgba(0, 122, 204, 0.3);
+}
+
+.extension-btn.installed {
+  background-color: rgba(0, 255, 204, 0.1);
+  color: #00ffcc;
+  border: 1px solid rgba(0, 255, 204, 0.3);
+  cursor: default;
+}
+
