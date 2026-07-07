@@ -593,3 +593,119 @@ body {
   color: #00ffcc;
 }
 
+/* ==========================================================================
+   Monaco Editor & Terminal Drawer Panel Styles
+   ========================================================================== */
+#monaco-editor-container {
+  width: 100%;
+  height: 100%;
+  background-color: #060608;
+}
+
+#terminal-panel {
+  height: 250px;
+  min-height: 250px;
+  background-color: #000000;
+  border-top: var(--panel-border);
+  display: flex;
+  flex-direction: column;
+  transition: height 0.15s ease, min-height 0.15s ease;
+  overflow: hidden;
+}
+
+#terminal-panel.collapsed {
+  height: 0 !important;
+  min-height: 0 !important;
+  border-top: none;
+}
+
+.terminal-header {
+  height: 30px;
+  min-height: 30px;
+  background-color: #050505;
+  border-bottom: var(--panel-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  user-select: none;
+}
+
+.terminal-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.terminal-actions button {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.terminal-actions button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.terminal-output-area {
+  flex-grow: 1;
+  padding: 10px 14px;
+  font-family: var(--font-cyber);
+  font-size: 11px;
+  color: #00ffcc;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  background-color: #000000;
+  line-height: 1.5;
+}
+
+.terminal-input-row {
+  height: 32px;
+  min-height: 32px;
+  border-top: var(--panel-border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background-color: #050505;
+}
+
+.terminal-prompt {
+  font-family: var(--font-cyber);
+  font-size: 11px;
+  color: var(--accent-neon);
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+#terminal-input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: var(--font-cyber);
+  font-size: 11px;
+}
+
+.terminal-log-line {
+  margin-bottom: 4px;
+}
+
+.terminal-log-err {
+  color: #f48771;
+}
+
+.terminal-log-info {
+  color: var(--text-secondary);
+}
+
+.terminal-log-success {
+  color: #00ffcc;
+}
+

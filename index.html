@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Krims Code IDE</title>
     <link rel="stylesheet" href="/src/styles/theme.css" />
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
   </head>
   <body>
     <div id="app-container">
@@ -162,6 +164,21 @@
                   Create New File...
                 </button>
               </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Terminal / Console Panel Drawer -->
+          <div id="terminal-panel" class="collapsed">
+            <div class="terminal-header">
+              <span class="terminal-title">TERMINAL</span>
+              <div class="terminal-actions">
+                <button id="clear-terminal-btn" title="Clear console log">✕</button>
+              </div>
+            </div>
+            <div id="terminal-output" class="terminal-output-area"></div>
+            <div class="terminal-input-row">
+              <span class="terminal-prompt">></span>
+              <input type="text" id="terminal-input" placeholder="Type prompt or command (e.g. 'krims-code help')..." />
             </div>
           </div>
         </div>

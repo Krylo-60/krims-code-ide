@@ -2,10 +2,15 @@ import "./styles/theme.css";
 import { open } from "@tauri-apps/plugin-dialog";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Command } from "@tauri-apps/plugin-shell";
+import { buildFileTree } from "./components/explorer.js";
+import { initEditor } from "./components/editor.js";
+import { initConsole } from "./components/console.js";
 
 const appWindow = getCurrentWindow();
 
 console.log("Krims Code IDE: System boot...");
+initEditor();
+initConsole();
 
 // Action handlers
 async function handleNewFile() {
@@ -38,13 +43,12 @@ async function handleOpenFolder() {
       const sectionContent = document.querySelector(".pane-section-content");
       if (sectionContent) {
         sectionContent.innerHTML = `
-          <div style="font-size: 11px; padding: 4px; color: var(--text-secondary);">
+          <div style="font-size: 11px; padding: 4px; color: var(--text-secondary); margin-bottom: 8px;">
             📁 ${folderName}
-            <div style="padding-left: 14px; margin-top: 6px; color: var(--text-muted);">
-              (Dynamic file tree loading will be implemented next!)
-            </div>
           </div>
         `;
+        const tree = await buildFileTree(selected);
+        sectionContent.appendChild(tree);
       }
       
       // Update git status in the status bar
@@ -216,7 +220,10 @@ const menuData = {
     { label: "Start Debugging", shortcut: "F5", action: () => alert("Start Debugging triggered") }
   ],
   Terminal: [
-    { label: "New Terminal", shortcut: "Ctrl+`", action: () => alert("Toggle Terminal panel triggered") }
+    { label: "New Terminal", shortcut: "Ctrl+`", action: () => {
+      const panel = document.getElementById("terminal-panel");
+      if (panel) panel.classList.toggle("collapsed");
+    } }
   ],
   Help: [
     { label: "About Krims Code IDE", shortcut: "", action: showAboutModal }
