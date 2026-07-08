@@ -7,6 +7,7 @@ import { buildFileTree } from "./components/explorer.js";
 import { initEditor } from "./components/editor.js";
 import { initConsole } from "./components/console.js";
 import { initExtensions } from "./components/extensions.js";
+import { initKrimsCli } from "./components/krims-cli.js";
 
 const appWindow = getCurrentWindow();
 
@@ -14,6 +15,7 @@ console.log("Krims Code IDE: System boot...");
 initEditor();
 initConsole();
 initExtensions();
+initKrimsCli();
 
 // Action handlers
 async function handleNewFile() {
@@ -111,10 +113,12 @@ const sidebarTitle = document.getElementById("sidebar-title");
 const explorerPane = document.getElementById("pane-explorer");
 const searchPane = document.getElementById("pane-search");
 const extensionsPane = document.getElementById("pane-extensions");
+const krimsCliPane = document.getElementById("pane-krims-cli");
 
 const activityExplorer = document.getElementById("activity-explorer");
 const activitySearch = document.getElementById("activity-search");
 const activityExtensions = document.getElementById("activity-extensions");
+const activityKrimsCli = document.getElementById("activity-krims-cli");
 
 const sidebarCloseBtn = document.getElementById("sidebar-close-x-btn");
 const titleToggleSidebarBtn = document.getElementById("toggle-sidebar-btn");
@@ -140,6 +144,7 @@ function showSidebarPane(paneName) {
   explorerPane.classList.add("hidden");
   searchPane.classList.add("hidden");
   if (extensionsPane) extensionsPane.classList.add("hidden");
+  if (krimsCliPane) krimsCliPane.classList.add("hidden");
   
   // Clean up dynamic placeholder if present
   const panePlaceholder = document.getElementById("pane-dynamic-placeholder");
@@ -160,6 +165,10 @@ function showSidebarPane(paneName) {
     sidebarTitle.textContent = "EXTENSIONS";
     if (extensionsPane) extensionsPane.classList.remove("hidden");
     if (activityExtensions) activityExtensions.classList.add("active");
+  } else if (paneName === "krims-cli") {
+    sidebarTitle.textContent = "KRIMS CLI";
+    if (krimsCliPane) krimsCliPane.classList.remove("hidden");
+    if (activityKrimsCli) activityKrimsCli.classList.add("active");
   }
 }
 
@@ -196,6 +205,18 @@ if (activityExtensions) {
       sidebar.classList.add("collapsed");
     } else {
       showSidebarPane("extensions");
+    }
+  });
+}
+
+if (activityKrimsCli) {
+  activityKrimsCli.addEventListener("click", () => {
+    if (sidebar.classList.contains("collapsed")) {
+      showSidebarPane("krims-cli");
+    } else if (activityKrimsCli.classList.contains("active")) {
+      sidebar.classList.add("collapsed");
+    } else {
+      showSidebarPane("krims-cli");
     }
   });
 }
